@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="SGNL"/>
+  <meta name="theme-color" content="#0d0d18"/>
+  <title>SGNL</title>
+  <link rel="manifest" href="/manifest.json"/>
+  <link rel="apple-touch-icon" href="/icon-192.png"/>
+  <link rel="stylesheet" href="/styles.css"/>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-logo">
+      <span class="logo-mark">▲</span>
+      <span class="logo-text">SGNL</span>
+    </div>
+    <div class="header-status">
+      <span class="status-dot" id="statusDot"></span>
+      <span class="status-text" id="statusText">Connessione...</span>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main class="app-main" id="appMain">
+
+    <!-- TAB: SEGNALI -->
+    <section class="tab-pane active" id="tabSegnali">
+      <div class="section-header">
+        <h2>Segnali attivi</h2>
+        <span class="badge" id="signalCount">—</span>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">Tutti</button>
+        <button class="filter-btn" data-filter="BUY">Buy</button>
+        <button class="filter-btn" data-filter="SELL">Sell</button>
+        <button class="filter-btn" data-filter="WATCH">Watch</button>
+        <button class="filter-btn" data-filter="crypto">Crypto</button>
+        <button class="filter-btn" data-filter="stock">Azioni</button>
+      </div>
+      <div class="cards-list" id="signalCards">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+    </section>
+
+    <!-- TAB: PERFORMANCE -->
+    <section class="tab-pane" id="tabPerformance">
+      <div class="section-header">
+        <h2>Performance</h2>
+      </div>
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card">
+          <div class="stat-label">Segnali totali</div>
+          <div class="stat-value" id="statTotal">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Accuracy 24h</div>
+          <div class="stat-value accent" id="statAcc24">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Accuracy 7gg</div>
+          <div class="stat-value accent" id="statAcc7">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Accuracy 30gg</div>
+          <div class="stat-value accent" id="statAcc30">—</div>
+        </div>
+      </div>
+      <div class="section-header" style="margin-top:24px">
+        <h2>Storico segnali</h2>
+      </div>
+      <div class="history-list" id="historyList">
+        <p class="empty-msg">Nessun segnale salvato ancora.</p>
+      </div>
+    </section>
+
+    <!-- TAB: IMPOSTAZIONI -->
+    <section class="tab-pane" id="tabImpostazioni">
+      <div class="section-header">
+        <h2>Impostazioni</h2>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-label">Strategia</div>
+        <div class="strategy-buttons">
+          <button class="strategy-btn" data-strategy="conservative">Conservativo<span>≥72%</span></button>
+          <button class="strategy-btn active" data-strategy="balanced">Bilanciato<span>≥58%</span></button>
+          <button class="strategy-btn" data-strategy="aggressive">Aggressivo<span>≥45%</span></button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <label class="settings-label" for="budgetInput">Budget per operazione (€)</label>
+        <input class="settings-input" type="number" id="budgetInput" value="100" min="1" step="10"/>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-label">Notifiche Telegram</div>
+        <label class="settings-label small" for="tgToken">Bot Token</label>
+        <input class="settings-input" type="password" id="tgToken" placeholder="123456789:AAF..."/>
+        <label class="settings-label small" for="tgChatId">Chat ID</label>
+        <input class="settings-input" type="text" id="tgChatId" placeholder="987654321"/>
+        <button class="btn-secondary" id="testNotifyBtn" style="margin-top:8px">Invia notifica di test</button>
+        <span class="settings-feedback" id="tgFeedback"></span>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-label">Cosa notificare</div>
+        <div class="toggle-list">
+          <label class="toggle-row">
+            <span>Segnali BUY</span>
+            <input type="checkbox" id="notifyBuy" checked/>
+            <span class="toggle-track"></span>
+          </label>
+          <label class="toggle-row">
+            <span>Segnali SELL</span>
+            <input type="checkbox" id="notifySell" checked/>
+            <span class="toggle-track"></span>
+          </label>
+          <label class="toggle-row">
+            <span>Segnali WATCH</span>
+            <input type="checkbox" id="notifyWatch"/>
+            <span class="toggle-track"></span>
+          </label>
+          <label class="toggle-row">
+            <span>Alert Crollo (&gt;5%)</span>
+            <input type="checkbox" id="notifyCrash" checked/>
+            <span class="toggle-track"></span>
+          </label>
+          <label class="toggle-row">
+            <span>Golden/Death Cross</span>
+            <input type="checkbox" id="notifyGoldenCross" checked/>
+            <span class="toggle-track"></span>
+          </label>
+          <label class="toggle-row">
+            <span>Resistenze chiave</span>
+            <input type="checkbox" id="notifyResistance" checked/>
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="saveSettingsBtn">Salva impostazioni</button>
+      <span class="settings-feedback" id="settingsFeedback"></span>
+
+      <div class="settings-group install-hint" id="installBanner" style="display:none">
+        <div class="settings-label">📲 Installa su iPhone</div>
+        <p class="hint-text">Apri Safari → tasto Condividi → <b>Aggiungi a schermata Home</b></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom tab bar -->
+  <nav class="tab-bar">
+    <button class="tab-btn active" data-tab="Segnali">
+      <svg viewBox="0 0 24 24"><path d="M3 13l4-4 4 4 4-7 4 4"/></svg>
+      <span>Segnali</span>
+    </button>
+    <button class="tab-btn" data-tab="Performance">
+      <svg viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9"/><rect x="10" y="7" width="4" height="14"/><rect x="17" y="3" width="4" height="18"/></svg>
+      <span>Performance</span>
+    </button>
+    <button class="tab-btn" data-tab="Impostazioni">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Impostazioni</span>
+    </button>
+  </nav>
+
+  <script src="/app.js"></script>
+</body>
+</html>
